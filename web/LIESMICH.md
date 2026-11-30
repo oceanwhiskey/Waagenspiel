@@ -75,7 +75,7 @@ anders als die Herleitung).
   sich jederzeit neu einspielen.
 - Einstellungen in `~/.waagenspiel/datenbank.ini` (Abschnitt `[verwaltung]`
   mit `url`, `schluessel`, `sicherungen`). Derselbe Schlüssel liegt auf dem
-  Server in `waagenspiel-config/verwaltung.txt` neben `db.ini`.
+  Server in `waagenspiel-config/verwaltung.txt`.
 
 ## Bestenliste
 
@@ -86,8 +86,9 @@ Partie auf Zeit kann sich jeder mit einem frei gewählten Namen eintragen
 (einmal je Partie). Alle Einträge bleiben stehen; angezeigt werden die besten
 100 je Kategorie. Es gibt keine Anmeldung und keine Spielerkonten.
 
-- Braucht PHP (ab 7.4) und eine MySQL-Datenbank. Die Zugangsdaten liegen in
-  `waagenspiel-config/db.ini` **außerhalb** der Webseiten (die PHP-Dateien
+- Braucht PHP (ab 7.4) und eine MySQL-Datenbank, die gemeinsame Datenbank
+  aller Spiele auf imazeki.de. Die Zugangsdaten liegen in
+  `games-config/db.ini` **außerhalb** der Webseiten (die PHP-Dateien
   suchen sie in den Ordnern darüber). Format:
   `[datenbank]` mit `host`, `port`, `name`, `benutzer`, `passwort` (in
   Anführungszeichen). Die Tabellen (`ws_…`) entstehen beim ersten Aufruf.

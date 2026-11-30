@@ -1,9 +1,9 @@
 <?php
 // Gemeinsame Bausteine fuer bestenliste.php, raetsel.php und verwaltung.php.
 //
-// - Datenbank: Zugangsdaten aus waagenspiel-config/db.ini, die AUSSERHALB der
-//   Webseiten liegt (wird von hier aus nach oben gesucht). Tabellen werden beim
-//   ersten Aufruf angelegt.
+// - Datenbank: die gemeinsame Datenbank aller Spiele; Zugangsdaten aus
+//   games-config/db.ini, die AUSSERHALB der Webseiten liegt (wird von hier aus
+//   nach oben gesucht). Tabellen (ws_...) werden beim ersten Aufruf angelegt.
 // - Verwaltung (Raetsel einspielen, Sicherung): Schluessel aus
 //   waagenspiel-config/verwaltung.txt im selben Ordner.
 // - Kein Passwort, keine E-Mail, keine IP-Adressen.
@@ -41,9 +41,11 @@ function nur_post(): void {
 // --- Datenbank ---------------------------------------------------------------------
 
 function konfig_datei(string $name = 'db.ini'): string {
+    // Datenbank: gemeinsam fuer alle Spiele; Verwaltungsschluessel: nur Waagenspiel
+    $konfig = $name === 'db.ini' ? 'games-config' : 'waagenspiel-config';
     $ordner = __DIR__;
     for ($i = 0; $i < 8; $i++) {
-        $kandidat = $ordner . '/waagenspiel-config/' . $name;
+        $kandidat = $ordner . '/' . $konfig . '/' . $name;
         if (is_readable($kandidat)) {
             return $kandidat;
         }
