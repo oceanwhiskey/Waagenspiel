@@ -7,8 +7,7 @@ Startbildschirm legen und funktioniert danach auch offline.
 ## Online stellen
 
 1. Den **Inhalt** dieses Ordners `web/` auf den Webspace hochladen, z. B. per
-   SFTP nach `imazeki.de/` oder in einen Unterordner wie `imazeki.de/waagen/`.
-   Alle Pfade sind relativ, beides funktioniert.
+   FTP nach `imazeki.de/waage/` (alle Pfade sind relativ, jeder Unterordner geht).
    `LIESMICH.md` und `tests.html` braucht es online nicht.
 2. Die Seite muss über **https** erreichbar sein. Nur dann bietet das Handy
    „Zum Startbildschirm hinzufügen“ als App an und speichert sie für offline.

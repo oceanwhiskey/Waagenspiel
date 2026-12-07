@@ -7,7 +7,7 @@
 Die Einstellungen stehen ausserhalb des Repos in ~/.waagenspiel/datenbank.ini::
 
     [verwaltung]
-    url = https://imazeki.de
+    url = https://imazeki.de/waage
     schluessel = <Inhalt von waagenspiel-config/verwaltung.txt auf dem Server>
     sicherungen = C:/Pfad/zum/Ordner/fuer/Sicherungen
 

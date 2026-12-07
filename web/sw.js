@@ -1,7 +1,7 @@
 // Offline-Speicher: zuerst das Netz (immer die neueste Version), sonst der Speicher.
 // Nur die Dateien des Spiels selbst; alles andere auf derselben Seite (z. B. Noten,
 // Musik) geht unberuehrt am Service Worker vorbei.
-const CACHE = "waagenspiel-v12";
+const CACHE = "waage-v13";
 const FILES = [
   "./", "index.html", "spiel.css", "spiel.js", "figuren.js", "oberflaeche.js", "bestenliste.js", "raetsel.json",
   "datenschutz.html", "impressum.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-180.png",
@@ -16,7 +16,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("waagenspiel-") && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("waage-") && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
